@@ -8,7 +8,7 @@ import { useSession, signOut } from 'next-auth/react';
 import { HelpCircle, X, BookOpen, Sparkles, AlertCircle, ArrowRight } from 'lucide-react';
 
 export function Topbar() {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const { activeWorkspace, setWorkspaces } = useAppStore();
   const pathname = usePathname() || '/';
   const [showHelp, setShowHelp] = useState(false);
@@ -82,7 +82,17 @@ export function Topbar() {
         <Link href="/" className="font-bold text-xl text-blue-600">ContentCommand</Link>
         <span className="text-gray-300">|</span>
         <div className="text-sm font-medium text-gray-700">
-          Workspace: {activeWorkspace ? activeWorkspace.name : 'Loading...'}
+          {/* v0.67.103: the label must resolve to a KNOWN state, never an eternal spinner.
+              The old ternary only resolved when a session existed, so every anonymous
+              visitor saw "Workspace: Loading..." forever (Bobbi's stuck-state report).
+              useSession().status separates the real loading window from the settled
+              no-session state, which now renders honestly as guest. */}
+          {(() => {
+            let label = 'Guest (no workspace)';
+            if (status === 'loading') label = 'Loading...';
+            if (activeWorkspace) label = activeWorkspace.name;
+            return <>Workspace: {label}</>;
+          })()}
         </div>
       </div>
       
