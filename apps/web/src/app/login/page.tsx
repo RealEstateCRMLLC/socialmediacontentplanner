@@ -20,9 +20,14 @@ export default function LoginPage() {
   useEffect(() => {
     // Bounded wait: a stalled fetch must still land on the honest
     // "not configured" state, never on an eternal spinner.
+    // v0.67.103: the URL was RELATIVE (`api/auth/providers`), which resolves against
+    // the current page directory — fine at /contentplanner/login, but broken at the
+    // trailing-slash form /contentplanner/login/ (now served transparently since the
+    // v0.67.101 loop fix) where it resolved to /contentplanner/login/api/... and 404'd.
+    // Absolute mount-prefixed path matches this file's own callbackUrl convention.
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 6000);
-    fetch('api/auth/providers', { signal: controller.signal })
+    fetch('/contentplanner/api/auth/providers', { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : {}))
       .then(setProviders)
       .catch(() => setProviders({}))
