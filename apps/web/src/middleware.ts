@@ -34,7 +34,7 @@ const signIn = process.env.NEXTAUTH_URL
 // must redirect to the mount-prefixed /contentplanner/login) and update the
 // main repo's deploy/verify-live-prod.mjs CP probe, which still expects 200
 // on that path while the wall is disarmed.
-const signInConfigured = Boolean(process.env.GITHUB_ID && process.env.GITHUB_SECRET);
+const signInConfigured = Boolean(process.env['GITHUB_ID'] && process.env['GITHUB_SECRET']);
 
 const guarded = withAuth({
   pages: {
