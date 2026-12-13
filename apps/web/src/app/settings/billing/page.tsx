@@ -22,20 +22,31 @@ type PaymentMethod = {
 export default function BillingPage() {
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     fetchBillingData();
   }, []);
 
   const fetchBillingData = async () => {
+    setLoading(true);
+    setLoadError(null);
     try {
-      const subRes = await fetch(`${process.env['NEXT_PUBLIC_API_URL'] || "http://localhost:3031"}/billing/subscription`);
+      const base = process.env['NEXT_PUBLIC_API_URL'] || "http://localhost:3031";
+      const subRes = await fetch(`${base}/billing/subscription`, { signal: AbortSignal.timeout(8000) });
       if (subRes.ok) setSubscription(await subRes.json());
 
-      const pmRes = await fetch(`${process.env['NEXT_PUBLIC_API_URL'] || "http://localhost:3031"}/billing/payment-methods`);
+      const pmRes = await fetch(`${base}/billing/payment-methods`, { signal: AbortSignal.timeout(8000) });
       if (pmRes.ok) setPaymentMethods(await pmRes.json());
-    } catch (error) {
-      console.error('Error fetching billing data', error);
+
+      if (!subRes.ok && !pmRes.ok) {
+        setLoadError('The billing service did not respond. Your plan details are unavailable right now.');
+      }
+    } catch {
+      setLoadError('The billing service could not be reached. Your plan details are unavailable right now.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -78,18 +89,22 @@ export default function BillingPage() {
             <CardDescription>Your active plan and upcoming charges.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {subscription ? (
+            {loadError ? (
+              <p className="text-sm text-red-600">{loadError}</p>
+            ) : loading ? (
+              <p className="text-sm text-gray-500">Loading subscription details…</p>
+            ) : subscription ? (
               <div className="space-y-2">
                 <p><strong>Plan:</strong> {subscription.planName}</p>
                 <p><strong>Status:</strong> <span className="capitalize text-green-600">{subscription.status}</span></p>
                 <p><strong>Amount:</strong> ${subscription.amount}/mo</p>
                 <p><strong>Next Billing:</strong> {new Date(subscription.nextBillingDate).toLocaleDateString()}</p>
                 <div className="pt-4">
-                  <Button variant="outline" className="w-full">Manage Plan</Button>
+                  <Button variant="outline" className="w-full" onClick={() => alert('Not yet implemented — plan management is on the roadmap.')}>Manage Plan</Button>
                 </div>
               </div>
             ) : (
-              <p>Loading subscription details...</p>
+              <p className="text-sm text-gray-500">No subscription on file.</p>
             )}
           </CardContent>
         </Card>
