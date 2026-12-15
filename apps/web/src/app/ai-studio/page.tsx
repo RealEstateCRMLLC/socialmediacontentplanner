@@ -163,10 +163,10 @@ export default function AIStudioPage() {
 
             {generatedContent && !isGenerating && (
               <div className="mt-4 flex gap-4">
-                <Button variant="outline" className="w-full" onClick={() => alert('Mock: Adding to Campaign Schedule')}>
+                <Button variant="outline" className="w-full" onClick={() => alert('Not yet implemented — calendar scheduling is on the roadmap.')}>
                   Schedule to Calendar
                 </Button>
-                <Button className="w-full" onClick={() => alert('Mock: Publishing immediately to accounts')}>
+                <Button className="w-full" onClick={() => alert('Not yet implemented — multi-account publishing is on the roadmap.')}>
                   Publish Now
                 </Button>
               </div>

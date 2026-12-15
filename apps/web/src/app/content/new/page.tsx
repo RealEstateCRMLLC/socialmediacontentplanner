@@ -57,7 +57,7 @@ export default function QuickCreatePage() {
             <Button
               className="w-full bg-blue-600 hover:bg-blue-700"
               disabled={!content}
-              onClick={() => alert('Mock: Opening publishing modal')}
+              onClick={() => alert('Not yet implemented — platform publishing is on the roadmap.')}
             >
               Select Platforms & Publish
             </Button>

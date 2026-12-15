@@ -69,7 +69,7 @@ export default function CampaignsPage() {
           </div>
           <p className="mt-2 text-gray-600">Plan and schedule your content drops.</p>
         </div>
-        <Button onClick={() => alert('Mock: Opening New Campaign Modal')}>+ New Campaign</Button>
+        <Button onClick={() => alert('Not yet implemented — campaign creation is on the roadmap.')}>+ New Campaign</Button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -110,15 +110,8 @@ export default function CampaignsPage() {
               <CardDescription>Upcoming scheduled posts</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="p-3 border-l-4 border-l-blue-500 bg-gray-50 rounded">
-                <p className="text-sm font-bold">Today, 2:00 PM</p>
-                <p className="text-sm">Instagram Reel (Summer Launch)</p>
-              </div>
-              <div className="p-3 border-l-4 border-l-gray-300 bg-gray-50 rounded">
-                <p className="text-sm font-bold">Tomorrow, 9:00 AM</p>
-                <p className="text-sm">LinkedIn Post (Company Update)</p>
-              </div>
-              <Button variant="outline" className="w-full">View Full Calendar</Button>
+              <p className="text-sm text-gray-500">No upcoming scheduled posts.</p>
+              <Button variant="outline" className="w-full" onClick={() => alert('Not yet implemented — full calendar view is on the roadmap.')}>View Full Calendar</Button>
             </CardContent>
           </Card>
         </div>

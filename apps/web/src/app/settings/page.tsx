@@ -6,23 +6,23 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 export default function SettingsPage() {
-  const [profile, setProfile] = useState({ name: 'Demo User', email: 'demo@contentcommand.com' });
+  const [profile, setProfile] = useState({ name: '', email: '' });
   const [prefs, setPrefs] = useState({ timezone: 'UTC-5 (EST)', language: 'English' });
   const [passwords, setPasswords] = useState({ current: '', new: '', confirm: '' });
 
   const handleProfileSave = (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Mock: Profile details saved.');
+    alert('Not yet implemented — profile persistence is on the roadmap.');
   };
 
   const handlePrefsSave = (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Mock: Workspace preferences saved.');
+    alert('Not yet implemented — workspace preference persistence is on the roadmap.');
   };
 
   const handlePasswordUpdate = (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Mock: Password updated successfully.');
+    alert('Not yet implemented — password changes are on the roadmap.');
   };
 
   return (

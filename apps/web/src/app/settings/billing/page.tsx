@@ -132,7 +132,7 @@ export default function BillingPage() {
               <p>No payment methods found.</p>
             )}
             <div className="pt-4 border-t mt-4 space-y-2">
-              <Button onClick={() => alert('Mock: Add new card placeholder')} className="w-full">Add Payment Method</Button>
+              <Button onClick={() => alert('Not yet implemented — payment method entry is on the roadmap.')} className="w-full">Add Payment Method</Button>
             </div>
           </CardContent>
         </Card>

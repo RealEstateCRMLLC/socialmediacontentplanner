@@ -60,7 +60,7 @@ export default function LandingPagesPage() {
       ...formData,
       [type === 'image' ? 'heroImage' : 'heroVideo']: mockUrl
     });
-    alert(`${type.charAt(0).toUpperCase() + type.slice(1)} uploaded (mocked)!`);
+    alert(`Not yet implemented — ${type} upload is on the roadmap. A sample placeholder was applied to preview the layout.`);
   };
 
   return (

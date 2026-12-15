@@ -110,10 +110,10 @@ export default function VideoStudioPage() {
 
             {generatedScript && !isGenerating && (
               <div className="mt-4 flex gap-4">
-                <Button variant="outline" className="w-full" onClick={() => alert('Mock: Exporting to PDF')}>
+                <Button variant="outline" className="w-full" onClick={() => alert('Not yet implemented — PDF export is on the roadmap.')}>
                   Export PDF
                 </Button>
-                <Button className="w-full" onClick={() => alert('Mock: Sending to Teleprompter app')}>
+                <Button className="w-full" onClick={() => alert('Not yet implemented — teleprompter integration is on the roadmap.')}>
                   Send to Teleprompter
                 </Button>
               </div>

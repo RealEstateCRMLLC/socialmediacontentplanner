@@ -133,10 +133,10 @@ export default function PodcastStudioPage() {
 
             {generatedOutline && !isGenerating && (
               <div className="mt-4 flex gap-4">
-                <Button variant="outline" className="w-full" onClick={() => alert('Mock: Downloading text file')}>
+                <Button variant="outline" className="w-full" onClick={() => alert('Not yet implemented — .txt download is on the roadmap.')}>
                   Download .txt
                 </Button>
-                <Button className="w-full" onClick={() => alert('Mock: Extracting social clips to Calendar')}>
+                <Button className="w-full" onClick={() => alert('Not yet implemented — social clip extraction is on the roadmap.')}>
                   Extract Social Clips
                 </Button>
               </div>
